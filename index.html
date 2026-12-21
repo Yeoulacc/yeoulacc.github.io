@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 지원사업 &amp; 이벤트(기프티콘) | 여울회계법인</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-soft: #F7F8FA;
+    --ink: #14181F;
+    --ink-2: #3F4756;
+    --ink-3: #6B7280;
+    --line: #E5E7EB;
+    --line-strong: #14181F;
+    --support: #1E3A6E;
+    --support-bg: #F0F4FA;
+    --gift: #0F766E;
+    --gift-bg: #EFFAF8;
+    --warn: #B42318;
+    --warn-bg: #FEF3F2;
+    --mid: #92400E;
+    --mid-bg: #FEF7E6;
+    --easy: #067647;
+    --easy-bg: #ECFDF3;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  a { color: inherit; }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .header-inner {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .logo {
+    height: 26px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .issue-meta {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-3);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  /* Masthead */
+  .masthead {
+    padding: 36px 0 24px;
+    border-bottom: 2px solid var(--line-strong);
+  }
+  .kicker {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  @media (max-width: 480px) {
+    .title { font-size: 24px; }
+  }
+  .title .t-support { color: var(--support); }
+  .title .t-gift { color: var(--gift); }
+  .lead {
+    margin: 12px 0 0;
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .meta-row {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+  .meta-row strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Tabs */
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs {
+    display: flex;
+    gap: 24px;
+  }
+  .tab {
+    position: relative;
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 14px 2px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-3);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab .cnt {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+  .tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: transparent;
+  }
+  .tab.active {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .tab.active[data-filter="all"]::after { background: var(--ink); }
+  .tab.active[data-filter="support"] { color: var(--support); }
+  .tab.active[data-filter="support"]::after { background: var(--support); }
+  .tab.active[data-filter="gift"] { color: var(--gift); }
+  .tab.active[data-filter="gift"]::after { background: var(--gift); }
+
+  /* Sections */
+  .section {
+    padding-top: 32px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-strong);
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .section-head .num {
+    margin-right: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .section-head.is-support .num { color: var(--support); }
+  .section-head.is-gift .num { color: var(--gift); }
+  .section-head .sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+  .section-intro {
+    margin: 14px 0 6px;
+    padding: 12px 14px;
+    background: var(--gift-bg);
+    border-left: 3px solid var(--gift);
+    font-size: 13.5px;
+    color: #134E4A;
+    line-height: 1.55;
+  }
+
+  /* Items */
+  .item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .tag-support { background: var(--support-bg); color: var(--support); }
+  .tag-gift { background: var(--gift-bg); color: var(--gift); }
+  .tag-urgent { background: var(--warn-bg); color: var(--warn); }
+  .tag-easy { background: var(--easy-bg); color: var(--easy); }
+  .tag-mid { background: var(--mid-bg); color: var(--mid); }
+  .tag-hard { background: var(--warn-bg); color: var(--warn); }
+  .due {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .item-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .facts {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .facts li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .facts .k {
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+
+  /* Steps for Gifticons */
+  .guide {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--bg-soft);
+    border-radius: 6px;
+  }
+  .guide-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .guide-head .dur {
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .steps {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .steps li + li { margin-top: 4px; }
+  .note {
+    margin: 10px 0 0;
+    padding-top: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--gift);
+    line-height: 1.5;
+  }
+  .note.warn { color: var(--warn); }
+
+  /* Row Footer */
+  .item-foot {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .org {
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.12s ease;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn-support {
+    background: var(--support);
+    color: #FFFFFF;
+  }
+  .btn-gift {
+    border: 1px solid var(--gift);
+    color: var(--gift);
+    background: #FFFFFF;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Footer */
+  .site-footer {
+    margin-top: 40px;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.65;
+  }
+  .site-footer p { margin: 0; }
+  .site-footer p + p { margin-top: 4px; }
+  .brand-sign {
+    margin-top: 14px !important;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <img class="logo" src="logo.jpg" alt="여울회계법인">
+      <span class="issue-meta">2026.12.21 (월) 기준</span>
+    </div>
+  </header>
+
+  <section class="masthead">
+    <div class="container">
+      <h1 class="title">오늘의 <span class="t-support">지원사업</span> &amp; <span class="t-gift">이벤트(기프티콘)</span></h1>
+      <p class="lead">각 상황에 맞는 정부지원사업 공고를 먼저 확인해 보시고, 참여 방법이 정리된 기프티콘 이벤트도 챙겨보세요!</p>
+      <div class="meta-row">
+        <span>정부지원사업 <strong>5건</strong> (마감 임박순)</span>
+        <span>무료 기프티콘 <strong>5건</strong> (참여 쉬운 순)</span>
+        <span>평일 오전 9:15 업데이트</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs-bar" aria-label="분류 필터">
+    <div class="container tabs">
+      <button type="button" class="tab active" data-filter="all">전체<span class="cnt">10</span></button>
+      <button type="button" class="tab" data-filter="support">지원사업<span class="cnt">5</span></button>
+      <button type="button" class="tab" data-filter="gift">이벤트(기프티콘)<span class="cnt">5</span></button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="section" data-section="support">
+      <div class="section-head is-support">
+        <h2><span class="num">01</span>정부지원사업 신규공고</h2>
+        <span class="sub">접수 중 · 마감 임박순</span>
+      </div>
+
+      <article class="item" data-category="support">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-urgent">마감 D-2</span>
+            <span class="tag tag-support">소상공인</span>
+          </div>
+          <span class="due">~12.23 17:00</span>
+        </div>
+        <h3 class="item-title">2027년 희망리턴패키지 재기사업화 (홈플러스 피해 소상공인)</h3>
+        <ul class="facts">
+          <li><span class="k">대상</span><span>'25.3.4. 회생 이후 폐업한 홈플러스 입점 소상공인</span></li>
+          <li><span class="k">지원</span><span>교육·진단·멘토링 + 사업화자금 국비 최대 1,000만원</span></li>
+        </ul>
+        <div class="item-foot">
+          <span class="org">소상공인시장진흥공단 · 선착순 · 1533-0100</span>
+          <a class="btn btn-support" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128336" target="_blank" rel="noopener noreferrer">공고 보기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="support">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-support">D-9</span>
+            <span class="tag tag-support">중소기업</span>
+          </div>
+          <span class="due">~12.30 18:00</span>
+        </div>
+        <h3 class="item-title">2027년 신성장 분야 혁신기업 육성 참여기업 모집</h3>
+        <ul class="facts">
+          <li><span class="k">대상</span><span>4대 신성장 분야 중소기업 (300개사)</span></li>
+          <li><span class="k">지원</span><span>약 3,000만원 상당 컨설팅 + 사업화·금융·R&amp;D 연계 (최대 5년)</span></li>
+        </ul>
+        <div class="item-foot">
+          <span class="org">중소벤처기업진흥공단 · 055-751-9277</span>
+          <a class="btn btn-support" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128288" target="_blank" rel="noopener noreferrer">공고 보기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="support">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-support">D-10</span>
+            <span class="tag tag-support">충북</span>
+          </div>
+          <span class="due">~12.31 마감</span>
+        </div>
+        <h3 class="item-title">[충북] 2027년 마을기업 육성사업 모집</h3>
+        <ul class="facts">
+          <li><span class="k">대상</span><span>예비·신규·재지정·고도화 마을기업</span></li>
+          <li><span class="k">지원</span><span>신규 5,000만원 · 재지정 3,000만원 · 고도화 2,000만원</span></li>
+        </ul>
+        <div class="item-foot">
+          <span class="org">충북 소상공인정책과 · 관할 시군 방문 접수</span>
+          <a class="btn btn-support" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128447" target="_blank" rel="noopener noreferrer">공고 보기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="support">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-support">D-16</span>
+            <span class="tag tag-support">제조업</span>
+          </div>
+          <span class="due">~2027.01.06 17:00</span>
+        </div>
+        <h3 class="item-title">2027년 스마트공장 구축지원사업 모집</h3>
+        <ul class="facts">
+          <li><span class="k">대상</span><span>국내 중소·중견 제조기업 (사업자번호별 1개 사업)</span></li>
+          <li><span class="k">지원</span><span>일반·AI특화 최대 2억 · 자율형 연 3억 · 상생형 최대 12억</span></li>
+        </ul>
+        <div class="item-foot">
+          <span class="org">중소기업기술정보진흥원 · smart-factory.kr</span>
+          <a class="btn btn-support" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128085" target="_blank" rel="noopener noreferrer">공고 보기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="support">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-support">D-31</span>
+            <span class="tag tag-support">제조업</span>
+          </div>
+          <span class="due">~2027.01.21 마감</span>
+        </div>
+        <h3 class="item-title">2027년 로봇활용 제조혁신 지원사업</h3>
+        <ul class="facts">
+          <li><span class="k">대상</span><span>제조 중소·중견기업 + 로봇 SI기업 컨소시엄</span></li>
+          <li><span class="k">지원</span><span>로봇자동화·안전 컨설팅 · 총사업비 50% (최대 2.5억원)</span></li>
+        </ul>
+        <div class="item-foot">
+          <span class="org">한국로봇산업진흥원 · 053-210-9532~9</span>
+          <a class="btn btn-support" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128358" target="_blank" rel="noopener noreferrer">공고 보기</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" data-section="gift">
+      <div class="section-head is-gift">
+        <h2><span class="num">02</span>무료 기프티콘 이벤트</h2>
+        <span class="sub">참가비 0원 · 추첨 · 참여 쉬운 순</span>
+      </div>
+
+      <p class="section-intro">
+        기프티콘 이벤트는 로그인·SNS 구독·댓글 같은 추가 조건이 붙는 경우가 있습니다. 중간에 번거로우시지 않도록 <strong>난이도와 단계별 참여 방법</strong>을 미리 정리해 두었으니, 가벼운 것부터 편하게 골라 보세요.
+      </p>
+
+      <article class="item" data-category="gift">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-easy">난이도 쉬움</span>
+            <span class="tag tag-gift">D-10</span>
+          </div>
+          <span class="due">~12.31 마감</span>
+        </div>
+        <h3 class="item-title">2026 에어코리아 고객만족도 조사</h3>
+        <ul class="facts">
+          <li><span class="k">경품</span><span>GS25 모바일 5,000원권 (200명 추첨)</span></li>
+        </ul>
+        <div class="guide">
+          <div class="guide-head">
+            <span>참여 방법</span>
+            <span class="dur">약 5분 · 로그인 없음</span>
+          </div>
+          <ol class="steps">
+            <li>아래 버튼으로 에어코리아 이벤트 팝업을 열어 주세요.</li>
+            <li>로그인·본인인증 없이 만족도 설문에 응답해 주세요.</li>
+            <li>제출하시면 응모가 완료되며, 당첨 시 개별 연락됩니다.</li>
+          </ol>
+          <p class="note">오늘 목록 중 가장 간편합니다. 중간 인증이나 SNS 미션이 없으니 부담 없이 참여해 보세요.</p>
+        </div>
+        <div class="item-foot">
+          <span class="org">한국환경공단 에어코리아 · 12.16~12.31</span>
+          <a class="btn btn-gift" href="https://www.airkorea.or.kr/web/eventPopup" target="_blank" rel="noopener noreferrer">참여하러 가기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="gift">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-mid">난이도 보통</span>
+            <span class="tag tag-urgent">D-3</span>
+          </div>
+          <span class="due">~12.24 마감</span>
+        </div>
+        <h3 class="item-title">2026 경륜·경정 브랜드 공감도 조사</h3>
+        <ul class="facts">
+          <li><span class="k">경품</span><span>네이버페이 포인트 5,000원권 (200명 추첨)</span></li>
+        </ul>
+        <div class="guide">
+          <div class="guide-head">
+            <span>참여 방법</span>
+            <span class="dur">3~5분 · 로그인 없음</span>
+          </div>
+          <ol class="steps">
+            <li>아래 버튼으로 공식 블로그 이벤트 게시물을 열어 주세요.</li>
+            <li>게시물 안내를 확인하신 뒤(공식 SNS 구독) 네이버폼으로 이동해 주세요.</li>
+            <li>5쪽·20문항 선택형 설문에 응답해 제출해 주세요. (1인 1회)</li>
+          </ol>
+          <p class="note">로그인은 필요 없지만 문항이 20개(5쪽)이므로, 중간에 끊기지 않도록 5분 정도 여유를 두고 시작해 보세요.</p>
+        </div>
+        <div class="item-foot">
+          <span class="org">국민체육진흥공단 경륜경정 · 발표 12.30</span>
+          <a class="btn btn-gift" href="https://blog.naver.com/kcyclerace/224512224062" target="_blank" rel="noopener noreferrer">참여하러 가기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="gift">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-mid">난이도 보통</span>
+            <span class="tag tag-urgent">D-1</span>
+          </div>
+          <span class="due">~12.22 마감</span>
+        </div>
+        <h3 class="item-title">순천시 SNS 공식채널 만족도 조사</h3>
+        <ul class="facts">
+          <li><span class="k">경품</span><span>네이버페이 포인트 1만원권 (250명 추첨)</span></li>
+        </ul>
+        <div class="guide">
+          <div class="guide-head">
+            <span>참여 방법</span>
+            <span class="dur">약 5분 · SNS 구독 필수</span>
+          </div>
+          <ol class="steps">
+            <li>먼저 순천시 공식 SNS 채널을 구독해 주세요.</li>
+            <li>아래 버튼으로 구글폼을 열어 주세요. (구글 로그인 불필요)</li>
+            <li>설문 응답 후 제출하시면 완료됩니다. (1인 1회 · 문자 안내)</li>
+          </ol>
+          <p class="note warn">설문은 누구나 제출할 수 있지만, 실제 추첨 대상은 <strong>순천시 SNS 구독자 한정</strong>인 점 꼭 확인해 주세요.</p>
+        </div>
+        <div class="item-foot">
+          <span class="org">순천시 · 12.09~12.22</span>
+          <a class="btn btn-gift" href="https://docs.google.com/forms/d/e/1FAIpQLSer5svNIxdIAvZyer8WhShEMBpy9j-CVBhc3_HZT8nu2ARFPA/viewform" target="_blank" rel="noopener noreferrer">참여하러 가기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="gift">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-hard">난이도 까다로움</span>
+            <span class="tag tag-gift">D-7</span>
+          </div>
+          <span class="due">~12.28 마감</span>
+        </div>
+        <h3 class="item-title">2026 EBS 고객만족도 설문조사</h3>
+        <ul class="facts">
+          <li><span class="k">경품</span><span>네이버페이 포인트 쿠폰 5,000원권 (400명 추첨)</span></li>
+        </ul>
+        <div class="guide">
+          <div class="guide-head">
+            <span>참여 방법</span>
+            <span class="dur">EBS 로그인 필요</span>
+          </div>
+          <ol class="steps">
+            <li>아래 버튼으로 이동해 EBS 회원으로 로그인해 주세요. (비회원은 가입 필요)</li>
+            <li>개인정보 활용에 동의해 주세요.</li>
+            <li>설문을 끝까지 완료·제출해 주세요. (중간 종료 시 미인정)</li>
+          </ol>
+          <p class="note warn">당첨되더라도 <strong>2027.01.13~19</strong> 발표 기간에 배송지(연락처)를 직접 입력하셔야 발송됩니다.</p>
+        </div>
+        <div class="item-foot">
+          <span class="org">EBS · 발표·입력 2027.01.13~19 · 발송 01.22~</span>
+          <a class="btn btn-gift" href="https://www.ebs.co.kr/customer/service/event/progressionofevent/1354589277556" target="_blank" rel="noopener noreferrer">참여하러 가기</a>
+        </div>
+      </article>
+
+      <article class="item" data-category="gift">
+        <div class="item-top">
+          <div class="tags">
+            <span class="tag tag-hard">난이도 까다로움</span>
+            <span class="tag tag-urgent">D-3</span>
+          </div>
+          <span class="due">~12.24 마감</span>
+        </div>
+        <h3 class="item-title">국가유산진흥원 국가무형유산 공개행사 설문조사</h3>
+        <ul class="facts">
+          <li><span class="k">경품</span><span>네이버페이 포인트 2만원권 (400명 추첨)</span></li>
+        </ul>
+        <div class="guide">
+          <div class="guide-head">
+            <span>참여 방법</span>
+            <span class="dur">3단계 미션 · 인스타 필요</span>
+          </div>
+          <ol class="steps">
+            <li>아래 버튼으로 이동해 구글폼 설문을 끝까지 작성·제출해 주세요.</li>
+            <li>인스타그램 <strong>@k.heritage.craft</strong> 계정을 팔로우해 주세요.</li>
+            <li>해당 이벤트 게시글에 <strong>'참여 완료'</strong> 댓글을 남겨 주세요.</li>
+          </ol>
+          <p class="note warn">3단계를 모두 마치셔야 인정되며 <strong>비공개 계정은 제외</strong>됩니다. 손이 조금 더 가지만 경품이 2만원권으로 가장 큽니다.</p>
+        </div>
+        <div class="item-foot">
+          <span class="org">국가유산진흥원 K.CRAFT · 발표 12.29</span>
+          <a class="btn btn-gift" href="https://docs.google.com/forms/d/e/1FAIpQLSdcfxuKmJ8itJIks83kDi3vq2dhWIYpN0KLhF9QLabuEo3EAg/viewform" target="_blank" rel="noopener noreferrer">참여하러 가기</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <p>2026년 12월 21일(월) 오전 기준으로 원문 공고를 확인한 목록입니다.</p>
+      <p>마감 시각·경품·지원 조건은 주최 기관 사정으로 변경되거나 조기 마감될 수 있으니, 참여·신청 전에 반드시 원문을 확인해 주세요.</p>
+      <p class="brand-sign">여울회계법인 · 넘버원택스</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab');
+      var sections = document.querySelectorAll('[data-section]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+          sections.forEach(function (s) {
+            var show = filter === 'all' || s.getAttribute('data-section') === filter;
+            s.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
